@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "seed": 20261202,
+    "n_cal": 500,
+    "n_test": 500,
+    "T": 600,
+    "tau": 300,
+    "half": 100,
+    "stride": 20,
+    "horizon": 140,
+    "k": 5,
+    "alpha": 0.05,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "thresholds": {
+      "mean": 0.459357781487303,
+      "pearson": 0.418015772295631,
+      "knn": 0.56
+    }
+  },
+  "results": [
+    {
+      "scenario": "null",
+      "method": "mean",
+      "alarm_pct": 5.4,
+      "premature_pct": 1.0,
+      "detection_pct": null,
+      "median_delay": null
+    },
+    {
+      "scenario": "null",
+      "method": "pearson",
+      "alarm_pct": 4.8,
+      "premature_pct": 1.4000000000000001,
+      "detection_pct": null,
+      "median_delay": null
+    },
+    {
+      "scenario": "null",
+      "method": "knn",
+      "alarm_pct": 6.2,
+      "premature_pct": 1.7999999999999998,
+      "detection_pct": null,
+      "median_delay": null
+    },
+    {
+      "scenario": "rho_0.6",
+      "method": "mean",
+      "alarm_pct": 3.4000000000000004,
+      "premature_pct": 0.8,
+      "detection_pct": 1.0,
+      "median_delay": 40.0
+    },
+    {
+      "scenario": "rho_0.6",
+      "method": "pearson",
+      "alarm_pct": 97.39999999999999,
+      "premature_pct": 2.0,
+      "detection_pct": 95.39999999999999,
+      "median_delay": 80.0
+    },
+    {
+      "scenario": "rho_0.6",
+      "method": "knn",
+      "alarm_pct": 31.4,
+      "premature_pct": 0.6,
+      "detection_pct": 29.799999999999997,
+      "median_delay": 100.0
+    },
+    {
+      "scenario": "rho_0.9",
+      "method": "mean",
+      "alarm_pct": 3.8,
+      "premature_pct": 1.2,
+      "detection_pct": 1.0,
+      "median_delay": 100.0
+    },
+    {
+      "scenario": "rho_0.9",
+      "method": "pearson",
+      "alarm_pct": 100.0,
+      "premature_pct": 1.4000000000000001,
+      "detection_pct": 98.6,
+      "median_delay": 60.0
+    },
+    {
+      "scenario": "rho_0.9",
+      "method": "knn",
+      "alarm_pct": 100.0,
+      "premature_pct": 1.2,
+      "detection_pct": 98.8,
+      "median_delay": 80.0
+    },
+    {
+      "scenario": "mixture_pm0.95",
+      "method": "mean",
+      "alarm_pct": 3.4000000000000004,
+      "premature_pct": 1.0,
+      "detection_pct": 0.8,
+      "median_delay": 90.0
+    },
+    {
+      "scenario": "mixture_pm0.95",
+      "method": "pearson",
+      "alarm_pct": 35.0,
+      "premature_pct": 0.8,
+      "detection_pct": 11.600000000000001,
+      "median_delay": 120.0
+    },
+    {
+      "scenario": "mixture_pm0.95",
+      "method": "knn",
+      "alarm_pct": 92.60000000000001,
+      "premature_pct": 3.0,
+      "detection_pct": 89.2,
+      "median_delay": 80.0
+    }
+  ]
+}
