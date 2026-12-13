@@ -1,0 +1,209 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setsansfont{Noto Sans}
+\setmainfont{Noto Sans}
+\newfontfamily\cyrillicfont{Noto Sans}
+\newfontfamily\cyrillicfontsf{Noto Sans}
+\newfontfamily\cyrillicfonttt{DejaVu Sans Mono}
+\usepackage{amsmath}
+\usetheme{SKFU}
+\title{Графовые методы обнаружения скрытых изменений в многомерных потоковых данных для мониторинга информационных систем}
+\author{Лоиков В. С.}
+\institute{Северо-Кавказский федеральный университет}
+\date{16 декабря 2026 г.}
+\begin{document}
+\begin{frame}[plain]
+\includegraphics[width=45mm]{assets/ctkb-banner.jpg}\par
+\vspace{4mm}
+{\color{SKFUBlue}\rule{13mm}{.65pt}}\par\vspace{2mm}
+{\fontsize{18}{22}\selectfont\mdseries
+Графовые методы обнаружения\\
+скрытых изменений в многомерных\\
+потоковых данных для мониторинга\\
+информационных систем\par}
+\vspace{5mm}
+{\normalsize Лоиков Владислав Сергеевич}\par
+{\small\color{SKFUMuted} Научный руководитель: Новикова Е. Н., к.ф.-м.н., доцент}\par
+\vspace{3mm}
+{\scriptsize\color{SKFUMuted} СКФУ · Студенческая сессия «Первые шаги в науке» · 16 декабря 2026 г.}
+\end{frame}
+
+
+\begin{frame}{Что не замечает обычный мониторинг?}
+\skfukicker{Постановка задачи}
+Нагрузка и время отклика системы могут сохранять привычные значения, но характер связи между ними способен измениться.
+\vspace{4mm}
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}
+\skfukicker{Цель}
+\small Сравнить три метода обнаружения изменений в потоке при сопоставимой вероятности ложной тревоги.
+\column{.48\textwidth}
+\skfukicker{Гипотеза}
+\small Графовый метод обнаружит изменение зависимости, которое не видно по средним значениям и линейной корреляции.
+\end{columns}
+\vspace{3mm}
+\skfucallout{Разладка — изменение статистических свойств наблюдаемого потока.}
+\end{frame}
+
+\begin{frame}{Математическая модель и сценарии}
+\skfukicker{Независимые $U,V\sim N(0,1)$; $\rho$ — корреляция внутри компоненты}
+{\centering $\displaystyle X=U,\qquad Y=\rho U+\sqrt{1-\rho^2}\,V.$\par}
+\smallskip
+\includegraphics[width=\linewidth,height=26mm,keepaspectratio]{assets/scenarios.pdf}\par
+{\tiny\color{SKFUMuted} Иллюстративные выборки, не данные основного эксперимента.}\par\smallskip
+{\small До разладки $\rho=0$. После: $0{,}6$, $0{,}9$ или равновероятный выбор $\pm0{,}95$ для каждой точки.\par}
+\smallskip
+{\small\color{SKFUBlue} Оба признака сохраняют $N(0,1)$; в смеси зависимость появляется при нулевой корреляции.\par}
+\end{frame}
+
+\begin{frame}{Три способа обнаружить изменение}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\skfukicker{01 / Средние значения}
+\small Сравнение средних каждого признака в двух половинах окна.\par
+\vspace{2mm}
+\skfukicker{02 / Корреляция Пирсона}
+\small Сравнение силы и направления линейной связи.\par
+\vspace{2mm}
+\skfukicker{03 / Граф kNN}
+\small Сравнение локального соседства точек двух выборок.
+\column{.47\textwidth}
+\begin{tikzpicture}[x=.95cm,y=.73cm]
+\foreach \x/\y/\n in {0/0/a,.9/.25/b,.35/1/c,1.3/1.1/d,2.4/.2/e,2.9/1/f,3.8/.3/g,3.5/1.35/h}{\coordinate (\n) at (\x,\y);}
+\foreach \a/\b in {a/b,a/c,b/c,b/d,c/d,d/f,e/f,e/g,f/g,f/h,g/h}{\draw[SKFUMuted!55,line width=.5pt] (\a)--(\b);}
+\foreach \n in {a,b,c,d}{\fill[SKFUBlue] (\n) circle (2.1pt);}
+\foreach \n in {e,f,g,h}{\fill[SKFUCyan] (\n) circle (2.1pt);}
+\node[anchor=west,font=\scriptsize,text=SKFUBlue] at (0,-.55) {Выборка A};
+\node[anchor=west,font=\scriptsize,text=SKFUCyan] at (2.05,-.55) {Выборка B};
+\end{tikzpicture}\par
+{\scriptsize\color{SKFUMuted} Условная схема соседства.}\par\smallskip
+{\small Ищем $k=5$ соседей каждой точки.\par}
+\smallskip
+{\small $\displaystyle S_{\mathrm{kNN}}=\frac{m}{nk}$}\par\smallskip
+{\scriptsize $m$ — число рёбер между точками одной выборки; $n$ — число точек окна.\par}
+\end{columns}
+\medskip
+{\small\color{SKFUBlue} Статистика Шиллинга [4]: при различии выборок доля внутренних связей может расти.}
+\end{frame}
+
+\begin{frame}{Как был организован эксперимент}
+\begin{columns}[T,onlytextwidth]
+\column{.46\textwidth}
+\skfumetric{2500}{независимых синтетических потоков}
+\vspace{3mm}
+\skfumetric{1,5 млн}{двумерных наблюдений}
+\vspace{3mm}
+{\scriptsize Python, NumPy, SciPy. Фиксированный seed: 20261202.}
+\column{.50\textwidth}
+\skfukicker{По 500 потоков в каждой группе}
+{\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lr@{}}
+Калибровка порогов & 500\\
+Контроль без разладки & 500\\\midrule
+Умеренная связь & 500\\
+Сильная связь & 500\\
+Скрытая зависимость & 500\\
+\end{tabular}}\par\medskip
+\small Все три метода проверяются на одних и тех же потоках внутри каждого сценария.
+\end{columns}
+\vspace{3mm}
+\skfucallout{Калибровочные и тестовые данные разделены.}
+\end{frame}
+
+\begin{frame}{Как проверяли детекторы}
+\skfukicker{Поток из 600 наблюдений; разладка после 300-го}
+\begin{tikzpicture}[x=.0205cm,y=1cm]
+\fill[SKFUPale] (0,0) rectangle (600,.36);
+\fill[SKFUBlue!18] (200,0) rectangle (300,.36);
+\fill[SKFUCyan!22] (300,0) rectangle (400,.36);
+\draw[SKFUBlue,line width=.5pt] (200,0) rectangle (300,.36);
+\draw[SKFUCyan,line width=.5pt] (300,0) rectangle (400,.36);
+\node[font=\scriptsize] at (250,.18){A: 100};\node[font=\scriptsize] at (350,.18){B: 100};
+\draw[SKFUMuted,dashed] (300,-.12)--(300,.72);
+\node[font=\scriptsize,anchor=south] at (300,.73){Разладка};
+\foreach \n in {0,200,300,400,440,600}{\node[font=\tiny,anchor=north] at (\n,-.06){\n};}
+\draw[SKFUCyan,thick] (300,-.46)--(440,-.46);
+\node[font=\tiny,anchor=north,text=SKFUCyan] at (370,-.49){Допустимый интервал тревоги};
+\end{tikzpicture}\par\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}
+\skfukicker{Потоковый режим}
+\small Окно 200, шаг 20. Сравнение двух половин без использования будущих наблюдений.
+\column{.48\textwidth}
+\skfukicker{Сопоставимые условия}
+\small Порог — 95-й процентиль максимумов на 500 стационарных потоках. Цель: 5\% ложных тревог за поток.
+\end{columns}
+\vspace{2mm}
+{\small\color{SKFUMuted} Успех — первая тревога после разладки в пределах 140 наблюдений. Ранние и поздние сигналы не засчитываются.}
+\end{frame}
+
+\begin{frame}{Результат: обнаружение разладок}
+\skfukicker{Доля успешных обнаружений, \%; по 500 потоков на сценарий}
+\includegraphics[width=\linewidth,height=38mm,keepaspectratio]{assets/detection.pdf}\par
+\smallskip
+{\small\color{SKFUBlue} Скрытая зависимость: 446 из 500 у kNN против 58 у Пирсона (+77,6 п. п.).}\par
+{\scriptsize\color{SKFUMuted} При умеренной линейной связи лучше Пирсон.}
+\end{frame}
+
+\begin{frame}{Результат: ложные тревоги и задержка}
+\begin{columns}[T,onlytextwidth]
+\column{.43\textwidth}
+\skfukicker{Ложные тревоги, \%}
+{\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lr@{}}
+\toprule Средние & 5,4\\
+Пирсон & 4,8\\
+Граф kNN & 6,2\\\bottomrule
+\end{tabular}}\par\medskip
+\small Все три значения близки к целевым 5\% за поток.
+\column{.53\textwidth}
+\skfukicker{Медианная задержка, наблюдения}
+{\small\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrrr@{}}
+\toprule Сценарий & Сред. & Пирсон & kNN\\\midrule
+$\rho=0{,}6$ & 40 & 80 & 100\\
+$\rho=0{,}9$ & 100 & 60 & 80\\
+Смесь & 90 & 120 & \textcolor{SKFUBlue}{\textbf{80}}\\\bottomrule
+\end{tabular}}\par\medskip
+{\scriptsize\color{SKFUMuted} Только среди успешных обнаружений. Для метода средних — всего 4–5 успешных опытов на сценарий.}
+\end{columns}
+\vspace{1mm}
+{\small\color{SKFUBlue} При сильной линейной связи быстрее Пирсон. При скрытой зависимости kNN чаще обнаруживает разладку и имеет меньшую условную медиану задержки.}
+\end{frame}
+
+\begin{frame}{Что показало исследование}
+\skfukicker{Основные выводы}
+\small\begin{itemize}\setlength\itemsep{1mm}
+\item Графовый метод выявляет скрытые изменения при нулевой корреляции.
+\item При умеренном линейном изменении лучше Пирсон.
+\item Графовый метод может дополнять обычный мониторинг.
+\end{itemize}
+\vspace{1mm}
+{\color{SKFURule}\rule{\linewidth}{.35pt}}\par\smallskip
+\skfukicker{Границы применимости}
+\small Двумерные синтетические независимые во времени данные; фиксированные окно и число соседей. Реальная телеметрия и вычислительные затраты не исследованы.
+\end{frame}
+
+\begin{frame}{Источники и воспроизводимость}
+\begin{columns}[T,onlytextwidth]
+\column{.62\textwidth}
+\skfukicker{Источники (нумерация статьи)}
+{\scriptsize
+[1] Chen H., Chu L. Graph-Based Change-Point Analysis (2023).\par\smallskip
+[2] Chen H. Sequential Change-Point Detection Based on Nearest Neighbors (2019).\par\smallskip
+[3] Njuki J., Ning W. A Sequential Nonparametric Test for Detecting Change in the Distribution Based on Energy Statistics (2026).\par\smallskip
+[4] Schilling M. F. Multivariate Two-Sample Tests Based on Nearest Neighbors (1986).\par}
+\column{.34\textwidth}
+\skfukicker{Репозитории}
+\small Код, тесты, результаты и инструкция запуска.\par\medskip
+{\small\textbf{GitHub}}\par\smallskip
+{\scriptsize\href{https://github.com/vlloikov/graph-based-cpd-study}{\color{SKFUBlue} github.com/vlloikov/\\graph-based-cpd-study}}\par\medskip
+{\small\textbf{GitVerse}}\par\smallskip
+{\scriptsize\href{https://gitverse.ru/vlloikov/graph-based-cpd-study}{\color{SKFUBlue} gitverse.ru/vlloikov/\\graph-based-cpd-study}}
+\end{columns}
+\vspace{3mm}
+{\large Спасибо за внимание.}
+\end{frame}
+
+\end{document}

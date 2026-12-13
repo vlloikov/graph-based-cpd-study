@@ -1,0 +1,27 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeSKFU}[2026/12/13 Minimal conference-inspired SKFU theme]
+\RequirePackage{tikz}
+\RequirePackage{booktabs}
+\RequirePackage{graphicx}
+\definecolor{SKFUBlue}{HTML}{0010A0}
+\definecolor{SKFUCyan}{HTML}{008E9B}
+\definecolor{SKFUInk}{HTML}{182439}
+\definecolor{SKFUMuted}{HTML}{536175}
+\definecolor{SKFURule}{HTML}{DFE5EB}
+\definecolor{SKFUPale}{HTML}{F3F6F8}
+\setbeamercolor{normal text}{fg=SKFUInk,bg=white}
+\setbeamercolor{structure}{fg=SKFUBlue}
+\setbeamercolor{frametitle}{fg=SKFUInk,bg=white}
+\setbeamercolor{alerted text}{fg=SKFUBlue}
+\setbeamerfont{frametitle}{size=\fontsize{17}{21},series=\mdseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=10mm,text margin right=10mm}
+\setbeamertemplate{itemize item}{\color{SKFUCyan}\scriptsize\raisebox{.12ex}{\rule{.9mm}{.9mm}}}
+\setbeamertemplate{frametitle}{\vspace{4mm}\nointerlineskip\begin{beamercolorbox}[wd=\textwidth,sep=0pt]{frametitle}\usebeamerfont{frametitle}\insertframetitle\par\vspace{2mm}{\color{SKFURule}\rule{\linewidth}{.35pt}}\end{beamercolorbox}\vspace{1mm}}
+\newcommand{\skfufooter}{СКФУ \enspace / \enspace ЦТКБ-2026}
+\newcommand{\skfuframenumber}{\insertframenumber\,/\,\inserttotalframenumber}
+\setbeamertemplate{footline}{\leavevmode\hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=4mm,dp=2.5mm,leftskip=10mm,rightskip=10mm]{normal text}\color{SKFUMuted}\fontsize{6.5}{8}\selectfont\skfufooter\hfill\skfuframenumber\end{beamercolorbox}}}
+\newcommand{\skfukicker}[1]{{\color{SKFUCyan}\scriptsize #1}\par\smallskip}
+\newcommand{\skfucallout}[1]{\par\medskip{\color{SKFUBlue}#1}\par}
+\newcommand{\skfumetric}[2]{{\color{SKFUBlue}\fontsize{20}{24}\selectfont #1}\par{\small #2}\par}
+\mode<all>

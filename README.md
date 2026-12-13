@@ -5,6 +5,8 @@
 [![SciPy](https://img.shields.io/badge/SciPy-1.17.0-8CAAE6?style=flat-square&logo=scipy&logoColor=white)](https://scipy.org/)
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-visualization-11557C?style=flat-square)](https://matplotlib.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![LaTeX](https://img.shields.io/badge/LaTeX-XeLaTeX-008080?style=flat-square&logo=latex)](https://www.latex-project.org/)
+[![Beamer](https://img.shields.io/badge/Presentation-Beamer-0010B0?style=flat-square)](https://ctan.org/pkg/beamer)
 
 Воспроизводимый вычислительный эксперимент по обнаружению скрытых изменений статистической зависимости в многомерных потоковых данных. Репозиторий содержит программную реализацию, тесты, протокол моделирования и сохранённые результаты исследования для научно-практической конференции **ЦТКБ-2026** (СКФУ, 15–16 декабря 2026 г.).
 
@@ -214,6 +216,15 @@ git rev-parse HEAD
 ```
 
 Библиографические реквизиты сборника и DOI самой работы не приводятся до их подтверждения. Ссылка на репозиторий не заменяет ссылку на научную публикацию после её выхода.
+
+## Презентация
+
+Презентация подготовлена с использованием LaTeX Beamer и авторской темы, разработанной в стилистике СКФУ.
+
+- [Презентация (PDF)](presentation/main.pdf)
+- [Исходный код презентации](presentation/main.tex)
+- [Тема оформления Beamer](presentation/beamerthemeSKFU.sty)
+- [Инструкция по сборке](presentation/README.md)
 
 ## Литература
 
